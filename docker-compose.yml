@@ -1,0 +1,22 @@
+name: mindful
+
+services:
+  mindful:
+    build: .
+    image: mindful:local
+    container_name: mindful
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      MINDFUL_DATA_DIR: /app/data
+      MINDFUL_REPORT_DIR: /app/reports/generated
+    volumes:
+      - mindful-data:/app/data
+      - mindful-reports:/app/reports
+
+volumes:
+  mindful-data:
+  mindful-reports:

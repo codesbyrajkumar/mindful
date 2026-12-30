@@ -2,9 +2,17 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
 
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from backend.api.agents import router as agents_router
+from backend.api.chat import router as chat_router
 from backend.api.documents import router as documents_router
+from backend.api.executions import router as executions_router
+from backend.api.reports import router as reports_router
 from backend.api.search import router as search_router
+from backend.api.sql import router as sql_router
 from backend.config import get_settings
 from backend.database import (
     get_app_connection,
@@ -31,7 +39,11 @@ app = FastAPI(
 )
 app.include_router(documents_router)
 app.include_router(search_router)
-
+app.include_router(chat_router)
+app.include_router(sql_router)
+app.include_router(agents_router)
+app.include_router(executions_router)
+app.include_router(reports_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -132,3 +144,18 @@ def overview():
         "business_records": sum(business_counts.values()),
         "business_tables": business_counts,
     }
+static_dir = Path(__file__).resolve().parent.parent / "static"
+
+if static_dir.is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=static_dir / "assets"),
+        name="assets",
+    )
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404)
+
+        return FileResponse(static_dir / "index.html")
