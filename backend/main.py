@@ -1,11 +1,11 @@
 from contextlib import asynccontextmanager
-
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
 from backend.api.agents import router as agents_router
 from backend.api.chat import router as chat_router
 from backend.api.documents import router as documents_router
@@ -144,6 +144,8 @@ def overview():
         "business_records": sum(business_counts.values()),
         "business_tables": business_counts,
     }
+
+
 static_dir = Path(__file__).resolve().parent.parent / "static"
 
 if static_dir.is_dir():
