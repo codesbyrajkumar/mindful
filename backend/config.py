@@ -12,6 +12,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    provider_order: str = "gemini,groq"
+
     app_name: str = "Mindful"
     environment: str = "development"
 

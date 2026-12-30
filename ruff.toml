@@ -15,5 +15,7 @@ select = [
 ]
 
 [lint.per-file-ignores]
+"backend/tools/reports.py" = ["BLE001"]
+"backend/tools/registry.py" = ["BLE001"]
 "scripts/check_providers.py" = ["BLE001"]
 "scripts/verify_environment.py" = ["BLE001"]

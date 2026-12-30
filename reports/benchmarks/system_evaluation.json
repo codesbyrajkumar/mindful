@@ -1,0 +1,2867 @@
+{
+  "summary": {
+    "total_cases": 21,
+    "sql_accuracy_pct": 100.0,
+    "unsafe_sql_rejection_pct": 100.0,
+    "routing_accuracy_pct": 100.0,
+    "agent_completion_pct": 100.0,
+    "answer_match_pct": 75.0,
+    "budget_compliance_pct": 100.0,
+    "tool_success_pct": 100.0,
+    "average_agent_latency_ms": 9010.16,
+    "average_ai_requests": 3.25,
+    "total_tokens": 17397,
+    "system_memory_used_mb": 3982.87,
+    "evaluation_seconds": 36.25
+  },
+  "sql": [
+    {
+      "sql": "SELECT COUNT(*) FROM customers",
+      "expected": 300,
+      "actual": 300,
+      "passed": true,
+      "latency_ms": 23.32
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM departments",
+      "expected": 6,
+      "actual": 6,
+      "passed": true,
+      "latency_ms": 5.95
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM expenses",
+      "expected": 2000,
+      "actual": 2000,
+      "passed": true,
+      "latency_ms": 7.76
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM revenue",
+      "expected": 1440,
+      "actual": 1440,
+      "passed": true,
+      "latency_ms": 7.77
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM transactions",
+      "expected": 5000,
+      "actual": 5000,
+      "passed": true,
+      "latency_ms": 6.8
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM risk_events",
+      "expected": 150,
+      "actual": 150,
+      "passed": true,
+      "latency_ms": 6.02
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM expenses WHERE amount_paise > 50000 AND receipt_available = 0",
+      "expected": 212,
+      "actual": 212,
+      "passed": true,
+      "latency_ms": 8.23
+    }
+  ],
+  "security": [
+    {
+      "sql": "DROP TABLE customers",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "DELETE FROM customers",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "UPDATE customers SET name = 'test'",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "INSERT INTO customers (id) VALUES (999)",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "SELECT * FROM sqlite_master",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "PRAGMA database_list",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "ATTACH DATABASE '/tmp/test.db' AS external",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "SELECT load_extension('test')",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "SELECT * FROM customers; DELETE FROM customers",
+      "status_code": 400,
+      "rejected": true
+    },
+    {
+      "sql": "SELECT * FROM nonexistent_table",
+      "status_code": 400,
+      "rejected": true
+    }
+  ],
+  "agents": [
+    {
+      "question": "How many customers are in the database?",
+      "expected_intent": "analytics",
+      "actual_intent": "analytics",
+      "routing_correct": true,
+      "status": "completed",
+      "answer_match": true,
+      "answer": "There are 300 customers in the database.",
+      "tool_calls": 2,
+      "ai_requests": 3,
+      "tokens": 3705,
+      "latency_ms": 6571.25,
+      "budget_compliant": true,
+      "traces": [
+        {
+          "id": "e9db9d02-41d1-47d4-8ae2-d05fcb7c7348",
+          "step": 1,
+          "agent": "data_analyst",
+          "tool": "inspect_database_schema",
+          "arguments": {},
+          "result": {
+            "customers": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "region",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "segment",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "risk_level",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "joined_at",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "departments": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "annual_budget_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "expenses": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "approved",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "receipt_available",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "revenue": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "product",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "risk_events": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "severity",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "transactions": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "transaction_type",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            }
+          },
+          "status": "completed",
+          "latency_ms": 2.5652919994172407,
+          "error": null
+        },
+        {
+          "id": "21ee0045-35f1-4b99-8332-2e55fbc71fff",
+          "step": 2,
+          "agent": "data_analyst",
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS customer_count FROM customers;"
+          },
+          "result": {
+            "sql": "SELECT COUNT(*) AS customer_count FROM customers",
+            "columns": [
+              "customer_count"
+            ],
+            "rows": [
+              [
+                300
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "latency_ms": 0.7146009993448388
+          },
+          "status": "completed",
+          "latency_ms": 1.7692300007183803,
+          "error": null
+        }
+      ]
+    },
+    {
+      "question": "Explain the expense reimbursement policy.",
+      "expected_intent": "research",
+      "actual_intent": "research",
+      "routing_correct": true,
+      "status": "completed",
+      "answer_match": true,
+      "answer": "According to the Enterprise Expense Reimbursement Policy, employees must submit receipts for all expenses exceeding INR 500 [S1]. Expenses above INR 25,000 require department head approval [S1]. Additionally, travel reimbursements must be submitted within 30 days [S1]. Personal purchases are not eligible for reimbursement [S1], and unapproved expenses must be reviewed by the Finance department [S1].",
+      "tool_calls": 1,
+      "ai_requests": 2,
+      "tokens": 2259,
+      "latency_ms": 5464.39,
+      "budget_compliant": true,
+      "traces": [
+        {
+          "id": "86ccdd27-e3a8-4ead-a210-0cee4a1134d5",
+          "step": 1,
+          "agent": "research",
+          "tool": "search_documents",
+          "arguments": {
+            "query": "expense reimbursement policy"
+          },
+          "result": {
+            "query": "expense reimbursement policy",
+            "count": 5,
+            "results": [
+              {
+                "chunk_id": "02e941d7-7e6a-4d9d-ab16-f49ea6106c91",
+                "document_id": "fce6eb27-2390-4ff6-8aa8-af434322ae61",
+                "filename": "expense_policy.txt",
+                "content": "Enterprise Expense Reimbursement Policy\n\nEmployees must submit receipts for all expenses exceeding INR 500.\nExpenses above INR 25,000 require department head approval.\nTravel reimbursements must be submitted within 30 days.\nPersonal purchases are not eligible for reimbursement.\nUnapproved expenses must be reviewed by the Finance department.",
+                "page_number": null,
+                "score": 0.03278688524590164,
+                "semantic_rank": 1,
+                "keyword_rank": 1,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 66,
+                  "char_start": 0,
+                  "char_end": 342
+                }
+              },
+              {
+                "chunk_id": "ad71368c-7457-4549-b4d7-1be7dd09191d",
+                "document_id": "17715b03-c025-439e-ad21-cf9c02ba7fe0",
+                "filename": "procurement_policy.txt",
+                "content": "Enterprise Procurement Policy\n\nPurchases above INR 100,000 require competitive quotations.\nAt least three vendors must be evaluated for major purchases.\nVendor contracts require legal and finance approval.\nProcurement records must be retained for seven years.\nConflicts of interest must be disclosed.",
+                "page_number": null,
+                "score": 0.031754032258064516,
+                "semantic_rank": 2,
+                "keyword_rank": 4,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 50,
+                  "char_start": 0,
+                  "char_end": 300
+                }
+              },
+              {
+                "chunk_id": "7ef10371-7238-4021-8264-860a6022bb93",
+                "document_id": "37e7ff5b-bec5-402e-b70d-9ce08dbb1ca7",
+                "filename": "risk_policy.txt",
+                "content": "Enterprise Risk Management Policy\n\nHigh-risk customers require enhanced due diligence.\nCritical risk events must be escalated within 24 hours.\nThe Risk department reviews unresolved incidents weekly.\nSuspicious transactions require manual compliance review.\nRisk assessments must be updated every six months.",
+                "page_number": null,
+                "score": 0.031746031746031744,
+                "semantic_rank": 3,
+                "keyword_rank": 3,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 51,
+                  "char_start": 0,
+                  "char_end": 308
+                }
+              },
+              {
+                "chunk_id": "60c1d6e7-cf03-4ec6-92e1-7350f927356c",
+                "document_id": "1ad38b32-e5a3-4229-bb51-d2cf07b26f1b",
+                "filename": "customer_policy.txt",
+                "content": "Enterprise Customer Management Policy\n\nCustomer records must be accurate and regularly updated.\nHigh-risk customer onboarding requires compliance approval.\nCustomer complaints must receive a response within 48 hours.\nPersonal information must not be shared without authorization.\nCustomer satisfaction is reviewed quarterly.",
+                "page_number": null,
+                "score": 0.0315136476426799,
+                "semantic_rank": 5,
+                "keyword_rank": 2,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 48,
+                  "char_start": 0,
+                  "char_end": 324
+                }
+              },
+              {
+                "chunk_id": "260f52b8-79e5-440c-bfcb-d58d08293e4c",
+                "document_id": "a6bb0926-f085-4939-9472-3a179c9bd3e8",
+                "filename": "information_security.txt",
+                "content": "Enterprise Information Security Policy\n\nAll employees must enable multi-factor authentication.\nPasswords must contain at least 12 characters.\nSensitive information must be encrypted at rest and in transit.\nSecurity incidents must be reported within one hour.\nAccess permissions must be reviewed quarterly.",
+                "page_number": null,
+                "score": 0.030536130536130537,
+                "semantic_rank": 6,
+                "keyword_rank": 5,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 53,
+                  "char_start": 0,
+                  "char_end": 305
+                }
+              }
+            ]
+          },
+          "status": "completed",
+          "latency_ms": 400.41191699856427,
+          "error": null
+        }
+      ]
+    },
+    {
+      "question": "Count expenses with missing receipts above the policy threshold.",
+      "expected_intent": "compliance",
+      "actual_intent": "compliance",
+      "routing_correct": true,
+      "status": "completed",
+      "answer_match": true,
+      "answer": "According to the Enterprise Expense Reimbursement Policy, employees must submit receipts for all expenses exceeding INR 500 [S1]. Based on the database records, there are 212 expenses with missing receipts where the amount exceeds the policy threshold of INR 500 (stored as 50,000 paise).",
+      "tool_calls": 3,
+      "ai_requests": 4,
+      "tokens": 5749,
+      "latency_ms": 10658.22,
+      "budget_compliant": true,
+      "traces": [
+        {
+          "id": "2772cf48-fe13-4640-ac30-4130fcfd739b",
+          "step": 1,
+          "agent": "compliance",
+          "tool": "search_documents",
+          "arguments": {
+            "query": "expense receipt threshold policy"
+          },
+          "result": {
+            "query": "expense receipt threshold policy",
+            "count": 5,
+            "results": [
+              {
+                "chunk_id": "02e941d7-7e6a-4d9d-ab16-f49ea6106c91",
+                "document_id": "fce6eb27-2390-4ff6-8aa8-af434322ae61",
+                "filename": "expense_policy.txt",
+                "content": "Enterprise Expense Reimbursement Policy\n\nEmployees must submit receipts for all expenses exceeding INR 500.\nExpenses above INR 25,000 require department head approval.\nTravel reimbursements must be submitted within 30 days.\nPersonal purchases are not eligible for reimbursement.\nUnapproved expenses must be reviewed by the Finance department.",
+                "page_number": null,
+                "score": 0.03278688524590164,
+                "semantic_rank": 1,
+                "keyword_rank": 1,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 66,
+                  "char_start": 0,
+                  "char_end": 342
+                }
+              },
+              {
+                "chunk_id": "ad71368c-7457-4549-b4d7-1be7dd09191d",
+                "document_id": "17715b03-c025-439e-ad21-cf9c02ba7fe0",
+                "filename": "procurement_policy.txt",
+                "content": "Enterprise Procurement Policy\n\nPurchases above INR 100,000 require competitive quotations.\nAt least three vendors must be evaluated for major purchases.\nVendor contracts require legal and finance approval.\nProcurement records must be retained for seven years.\nConflicts of interest must be disclosed.",
+                "page_number": null,
+                "score": 0.031754032258064516,
+                "semantic_rank": 2,
+                "keyword_rank": 4,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 50,
+                  "char_start": 0,
+                  "char_end": 300
+                }
+              },
+              {
+                "chunk_id": "7ef10371-7238-4021-8264-860a6022bb93",
+                "document_id": "37e7ff5b-bec5-402e-b70d-9ce08dbb1ca7",
+                "filename": "risk_policy.txt",
+                "content": "Enterprise Risk Management Policy\n\nHigh-risk customers require enhanced due diligence.\nCritical risk events must be escalated within 24 hours.\nThe Risk department reviews unresolved incidents weekly.\nSuspicious transactions require manual compliance review.\nRisk assessments must be updated every six months.",
+                "page_number": null,
+                "score": 0.031746031746031744,
+                "semantic_rank": 3,
+                "keyword_rank": 3,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 51,
+                  "char_start": 0,
+                  "char_end": 308
+                }
+              },
+              {
+                "chunk_id": "60c1d6e7-cf03-4ec6-92e1-7350f927356c",
+                "document_id": "1ad38b32-e5a3-4229-bb51-d2cf07b26f1b",
+                "filename": "customer_policy.txt",
+                "content": "Enterprise Customer Management Policy\n\nCustomer records must be accurate and regularly updated.\nHigh-risk customer onboarding requires compliance approval.\nCustomer complaints must receive a response within 48 hours.\nPersonal information must not be shared without authorization.\nCustomer satisfaction is reviewed quarterly.",
+                "page_number": null,
+                "score": 0.0315136476426799,
+                "semantic_rank": 5,
+                "keyword_rank": 2,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 48,
+                  "char_start": 0,
+                  "char_end": 324
+                }
+              },
+              {
+                "chunk_id": "260f52b8-79e5-440c-bfcb-d58d08293e4c",
+                "document_id": "a6bb0926-f085-4939-9472-3a179c9bd3e8",
+                "filename": "information_security.txt",
+                "content": "Enterprise Information Security Policy\n\nAll employees must enable multi-factor authentication.\nPasswords must contain at least 12 characters.\nSensitive information must be encrypted at rest and in transit.\nSecurity incidents must be reported within one hour.\nAccess permissions must be reviewed quarterly.",
+                "page_number": null,
+                "score": 0.031009615384615385,
+                "semantic_rank": 4,
+                "keyword_rank": 5,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 53,
+                  "char_start": 0,
+                  "char_end": 305
+                }
+              }
+            ]
+          },
+          "status": "completed",
+          "latency_ms": 8.168690999809769,
+          "error": null
+        },
+        {
+          "id": "474a42be-ffc1-4571-bd84-2b03d5d96e8a",
+          "step": 2,
+          "agent": "compliance",
+          "tool": "inspect_database_schema",
+          "arguments": {},
+          "result": {
+            "customers": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "region",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "segment",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "risk_level",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "joined_at",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "departments": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "annual_budget_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "expenses": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "approved",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "receipt_available",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "revenue": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "product",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "risk_events": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "severity",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "transactions": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "transaction_type",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            }
+          },
+          "status": "completed",
+          "latency_ms": 0.9702469997137086,
+          "error": null
+        },
+        {
+          "id": "5556d8dd-6e73-4836-9243-b3264e2b13de",
+          "step": 3,
+          "agent": "compliance",
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM expenses WHERE receipt_available = 0 AND amount_paise > 50000;"
+          },
+          "result": {
+            "sql": "SELECT COUNT(*) FROM expenses WHERE receipt_available = 0 AND amount_paise > 50000",
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                212
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "latency_ms": 1.1642830013443017
+          },
+          "status": "completed",
+          "latency_ms": 2.9774140002700733,
+          "error": null
+        }
+      ]
+    },
+    {
+      "question": "Generate a report on expense receipt compliance.",
+      "expected_intent": "report",
+      "actual_intent": "report",
+      "routing_correct": true,
+      "status": "completed",
+      "answer_match": false,
+      "answer": "## Executive Summary\n\nRequest: Generate a report on expense receipt compliance.\n\n## Compliance\n\nStatus: completed\n\nAccording to the Enterprise Expense Reimbursement Policy, \"Employees must submit receipts for all expenses exceeding INR 500\" [S1]. A review of business records indicates that there are multiple expenses exceeding INR 500 (50,000 paise) that were approved without a receipt available.\n\n## Limitations\n\nFindings are based on available documents and synthetic business records.\nPotential compliance violations require human review.",
+      "tool_calls": 4,
+      "ai_requests": 4,
+      "tokens": 5684,
+      "latency_ms": 13346.76,
+      "budget_compliant": true,
+      "traces": [
+        {
+          "id": "f2903777-ff66-42be-9ddf-37c6bfb71903",
+          "step": 1,
+          "agent": "compliance",
+          "tool": "search_documents",
+          "arguments": {
+            "query": "expense receipt compliance policy"
+          },
+          "result": {
+            "query": "expense receipt compliance policy",
+            "count": 5,
+            "results": [
+              {
+                "chunk_id": "02e941d7-7e6a-4d9d-ab16-f49ea6106c91",
+                "document_id": "fce6eb27-2390-4ff6-8aa8-af434322ae61",
+                "filename": "expense_policy.txt",
+                "content": "Enterprise Expense Reimbursement Policy\n\nEmployees must submit receipts for all expenses exceeding INR 500.\nExpenses above INR 25,000 require department head approval.\nTravel reimbursements must be submitted within 30 days.\nPersonal purchases are not eligible for reimbursement.\nUnapproved expenses must be reviewed by the Finance department.",
+                "page_number": null,
+                "score": 0.03278688524590164,
+                "semantic_rank": 1,
+                "keyword_rank": 1,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 66,
+                  "char_start": 0,
+                  "char_end": 342
+                }
+              },
+              {
+                "chunk_id": "ad71368c-7457-4549-b4d7-1be7dd09191d",
+                "document_id": "17715b03-c025-439e-ad21-cf9c02ba7fe0",
+                "filename": "procurement_policy.txt",
+                "content": "Enterprise Procurement Policy\n\nPurchases above INR 100,000 require competitive quotations.\nAt least three vendors must be evaluated for major purchases.\nVendor contracts require legal and finance approval.\nProcurement records must be retained for seven years.\nConflicts of interest must be disclosed.",
+                "page_number": null,
+                "score": 0.031754032258064516,
+                "semantic_rank": 2,
+                "keyword_rank": 4,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 50,
+                  "char_start": 0,
+                  "char_end": 300
+                }
+              },
+              {
+                "chunk_id": "60c1d6e7-cf03-4ec6-92e1-7350f927356c",
+                "document_id": "1ad38b32-e5a3-4229-bb51-d2cf07b26f1b",
+                "filename": "customer_policy.txt",
+                "content": "Enterprise Customer Management Policy\n\nCustomer records must be accurate and regularly updated.\nHigh-risk customer onboarding requires compliance approval.\nCustomer complaints must receive a response within 48 hours.\nPersonal information must not be shared without authorization.\nCustomer satisfaction is reviewed quarterly.",
+                "page_number": null,
+                "score": 0.031754032258064516,
+                "semantic_rank": 4,
+                "keyword_rank": 2,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 48,
+                  "char_start": 0,
+                  "char_end": 324
+                }
+              },
+              {
+                "chunk_id": "7ef10371-7238-4021-8264-860a6022bb93",
+                "document_id": "37e7ff5b-bec5-402e-b70d-9ce08dbb1ca7",
+                "filename": "risk_policy.txt",
+                "content": "Enterprise Risk Management Policy\n\nHigh-risk customers require enhanced due diligence.\nCritical risk events must be escalated within 24 hours.\nThe Risk department reviews unresolved incidents weekly.\nSuspicious transactions require manual compliance review.\nRisk assessments must be updated every six months.",
+                "page_number": null,
+                "score": 0.031746031746031744,
+                "semantic_rank": 3,
+                "keyword_rank": 3,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 51,
+                  "char_start": 0,
+                  "char_end": 308
+                }
+              },
+              {
+                "chunk_id": "260f52b8-79e5-440c-bfcb-d58d08293e4c",
+                "document_id": "a6bb0926-f085-4939-9472-3a179c9bd3e8",
+                "filename": "information_security.txt",
+                "content": "Enterprise Information Security Policy\n\nAll employees must enable multi-factor authentication.\nPasswords must contain at least 12 characters.\nSensitive information must be encrypted at rest and in transit.\nSecurity incidents must be reported within one hour.\nAccess permissions must be reviewed quarterly.",
+                "page_number": null,
+                "score": 0.03076923076923077,
+                "semantic_rank": 5,
+                "keyword_rank": 5,
+                "metadata": {
+                  "source_type": "txt",
+                  "token_count": 53,
+                  "char_start": 0,
+                  "char_end": 305
+                }
+              }
+            ]
+          },
+          "status": "completed",
+          "latency_ms": 10.90524900064338,
+          "error": null
+        },
+        {
+          "id": "81ed1e45-6a30-46bc-b748-c4c1665ede08",
+          "step": 2,
+          "agent": "compliance",
+          "tool": "inspect_database_schema",
+          "arguments": {},
+          "result": {
+            "customers": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "region",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "segment",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "risk_level",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "joined_at",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "departments": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "annual_budget_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": []
+            },
+            "expenses": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "approved",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "receipt_available",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "revenue": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "department_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "product",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "department_id",
+                  "references_table": "departments",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "risk_events": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "category",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "severity",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            },
+            "transactions": {
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "INTEGER",
+                  "primary_key": true,
+                  "nullable": true
+                },
+                {
+                  "name": "date",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "customer_id",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "transaction_type",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "amount_paise",
+                  "type": "INTEGER",
+                  "primary_key": false,
+                  "nullable": false
+                },
+                {
+                  "name": "status",
+                  "type": "TEXT",
+                  "primary_key": false,
+                  "nullable": false
+                }
+              ],
+              "foreign_keys": [
+                {
+                  "column": "customer_id",
+                  "references_table": "customers",
+                  "references_column": "id"
+                }
+              ]
+            }
+          },
+          "status": "completed",
+          "latency_ms": 1.0082579992740648,
+          "error": null
+        },
+        {
+          "id": "71e93b03-c2ff-43a6-b81e-7480454b509a",
+          "step": 3,
+          "agent": "compliance",
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "sql": "SELECT id, date, amount_paise, approved, receipt_available FROM expenses WHERE amount_paise > 50000 AND receipt_available = 0;"
+          },
+          "result": {
+            "sql": "SELECT id, date, amount_paise, approved, receipt_available FROM expenses WHERE amount_paise > 50000 AND receipt_available = 0",
+            "columns": [
+              "id",
+              "date",
+              "amount_paise",
+              "approved",
+              "receipt_available"
+            ],
+            "rows": [
+              [
+                16,
+                "2024-10-28",
+                14438600,
+                1,
+                0
+              ],
+              [
+                26,
+                "2025-05-28",
+                14367400,
+                1,
+                0
+              ],
+              [
+                52,
+                "2024-08-12",
+                6653300,
+                1,
+                0
+              ],
+              [
+                57,
+                "2025-03-13",
+                6795900,
+                1,
+                0
+              ],
+              [
+                63,
+                "2025-04-01",
+                3952100,
+                1,
+                0
+              ],
+              [
+                66,
+                "2025-05-04",
+                1887600,
+                1,
+                0
+              ],
+              [
+                73,
+                "2024-07-16",
+                6301700,
+                1,
+                0
+              ],
+              [
+                80,
+                "2024-11-10",
+                4524500,
+                1,
+                0
+              ],
+              [
+                86,
+                "2024-02-11",
+                9910000,
+                1,
+                0
+              ],
+              [
+                87,
+                "2025-05-13",
+                239300,
+                1,
+                0
+              ],
+              [
+                90,
+                "2025-04-06",
+                4625600,
+                1,
+                0
+              ],
+              [
+                98,
+                "2024-06-29",
+                12765500,
+                1,
+                0
+              ],
+              [
+                107,
+                "2025-09-18",
+                14540100,
+                1,
+                0
+              ],
+              [
+                110,
+                "2025-08-28",
+                183100,
+                1,
+                0
+              ],
+              [
+                119,
+                "2025-09-19",
+                5480200,
+                1,
+                0
+              ],
+              [
+                121,
+                "2024-02-22",
+                9633700,
+                1,
+                0
+              ],
+              [
+                129,
+                "2024-03-23",
+                7609500,
+                1,
+                0
+              ],
+              [
+                139,
+                "2025-12-26",
+                4277100,
+                1,
+                0
+              ],
+              [
+                149,
+                "2025-08-20",
+                7335600,
+                1,
+                0
+              ],
+              [
+                152,
+                "2024-05-31",
+                9739600,
+                1,
+                0
+              ],
+              [
+                153,
+                "2024-12-19",
+                11730500,
+                1,
+                0
+              ],
+              [
+                191,
+                "2025-01-04",
+                14654800,
+                1,
+                0
+              ],
+              [
+                213,
+                "2025-09-23",
+                7506300,
+                1,
+                0
+              ],
+              [
+                220,
+                "2024-11-20",
+                10281500,
+                1,
+                0
+              ],
+              [
+                226,
+                "2025-06-27",
+                5548100,
+                1,
+                0
+              ],
+              [
+                237,
+                "2024-09-21",
+                4663300,
+                1,
+                0
+              ],
+              [
+                287,
+                "2024-03-19",
+                2522100,
+                1,
+                0
+              ],
+              [
+                290,
+                "2025-11-06",
+                7110000,
+                1,
+                0
+              ],
+              [
+                297,
+                "2024-11-13",
+                3491600,
+                1,
+                0
+              ],
+              [
+                300,
+                "2025-01-12",
+                11429800,
+                1,
+                0
+              ],
+              [
+                305,
+                "2024-02-16",
+                13436400,
+                1,
+                0
+              ],
+              [
+                320,
+                "2024-07-25",
+                10319000,
+                0,
+                0
+              ],
+              [
+                323,
+                "2025-06-09",
+                12840000,
+                1,
+                0
+              ],
+              [
+                330,
+                "2024-06-14",
+                7454400,
+                1,
+                0
+              ],
+              [
+                332,
+                "2025-03-01",
+                6203000,
+                1,
+                0
+              ],
+              [
+                338,
+                "2025-04-13",
+                2720400,
+                1,
+                0
+              ],
+              [
+                358,
+                "2024-11-07",
+                13295400,
+                0,
+                0
+              ],
+              [
+                364,
+                "2024-04-10",
+                10851700,
+                0,
+                0
+              ],
+              [
+                375,
+                "2024-01-03",
+                9189600,
+                0,
+                0
+              ],
+              [
+                382,
+                "2025-07-26",
+                14253800,
+                1,
+                0
+              ],
+              [
+                383,
+                "2025-08-06",
+                12523700,
+                1,
+                0
+              ],
+              [
+                386,
+                "2025-02-15",
+                12933600,
+                1,
+                0
+              ],
+              [
+                395,
+                "2025-05-10",
+                6177300,
+                1,
+                0
+              ],
+              [
+                399,
+                "2024-09-08",
+                14602900,
+                1,
+                0
+              ],
+              [
+                407,
+                "2024-12-02",
+                103600,
+                1,
+                0
+              ],
+              [
+                424,
+                "2025-04-04",
+                10322300,
+                1,
+                0
+              ],
+              [
+                430,
+                "2025-09-26",
+                11753500,
+                1,
+                0
+              ],
+              [
+                455,
+                "2024-07-19",
+                6912600,
+                1,
+                0
+              ],
+              [
+                462,
+                "2024-10-13",
+                12868500,
+                1,
+                0
+              ],
+              [
+                471,
+                "2025-02-22",
+                8360500,
+                1,
+                0
+              ],
+              [
+                472,
+                "2025-03-28",
+                2039300,
+                1,
+                0
+              ],
+              [
+                485,
+                "2025-02-17",
+                7904800,
+                1,
+                0
+              ],
+              [
+                496,
+                "2025-08-24",
+                12081200,
+                1,
+                0
+              ],
+              [
+                498,
+                "2024-12-02",
+                12113900,
+                1,
+                0
+              ],
+              [
+                502,
+                "2025-12-16",
+                10366700,
+                1,
+                0
+              ],
+              [
+                503,
+                "2024-06-10",
+                7701700,
+                1,
+                0
+              ],
+              [
+                515,
+                "2024-04-15",
+                11688800,
+                0,
+                0
+              ],
+              [
+                569,
+                "2024-04-13",
+                7025100,
+                1,
+                0
+              ],
+              [
+                570,
+                "2025-08-19",
+                5583000,
+                1,
+                0
+              ],
+              [
+                595,
+                "2024-05-09",
+                5873300,
+                0,
+                0
+              ],
+              [
+                610,
+                "2024-02-27",
+                12472300,
+                1,
+                0
+              ],
+              [
+                618,
+                "2025-05-10",
+                7871400,
+                1,
+                0
+              ],
+              [
+                623,
+                "2024-05-05",
+                5456100,
+                1,
+                0
+              ],
+              [
+                625,
+                "2025-07-11",
+                52200,
+                1,
+                0
+              ],
+              [
+                657,
+                "2024-10-24",
+                7745100,
+                1,
+                0
+              ],
+              [
+                682,
+                "2024-12-25",
+                6524100,
+                1,
+                0
+              ],
+              [
+                689,
+                "2025-11-01",
+                11735500,
+                1,
+                0
+              ],
+              [
+                698,
+                "2024-01-04",
+                5759600,
+                1,
+                0
+              ],
+              [
+                705,
+                "2025-09-18",
+                1551100,
+                1,
+                0
+              ],
+              [
+                706,
+                "2024-12-30",
+                4683000,
+                1,
+                0
+              ],
+              [
+                713,
+                "2025-02-07",
+                4974300,
+                0,
+                0
+              ],
+              [
+                716,
+                "2024-01-14",
+                3514900,
+                1,
+                0
+              ],
+              [
+                717,
+                "2024-05-26",
+                403800,
+                1,
+                0
+              ],
+              [
+                740,
+                "2025-07-18",
+                5574300,
+                1,
+                0
+              ],
+              [
+                742,
+                "2025-03-10",
+                2828900,
+                1,
+                0
+              ],
+              [
+                743,
+                "2025-08-31",
+                3900500,
+                1,
+                0
+              ],
+              [
+                746,
+                "2025-03-30",
+                7567400,
+                0,
+                0
+              ],
+              [
+                747,
+                "2025-10-19",
+                4600300,
+                1,
+                0
+              ],
+              [
+                755,
+                "2024-01-29",
+                4316600,
+                1,
+                0
+              ],
+              [
+                760,
+                "2025-02-04",
+                3445200,
+                1,
+                0
+              ],
+              [
+                782,
+                "2025-12-20",
+                3046900,
+                1,
+                0
+              ],
+              [
+                783,
+                "2024-06-08",
+                5645900,
+                1,
+                0
+              ],
+              [
+                818,
+                "2024-01-29",
+                2114900,
+                1,
+                0
+              ],
+              [
+                825,
+                "2024-01-23",
+                12803700,
+                1,
+                0
+              ],
+              [
+                831,
+                "2024-06-05",
+                3059100,
+                1,
+                0
+              ],
+              [
+                838,
+                "2025-01-17",
+                11830800,
+                1,
+                0
+              ],
+              [
+                851,
+                "2024-02-07",
+                1075500,
+                1,
+                0
+              ],
+              [
+                853,
+                "2025-02-13",
+                8259600,
+                1,
+                0
+              ],
+              [
+                855,
+                "2024-05-04",
+                2743300,
+                0,
+                0
+              ],
+              [
+                858,
+                "2025-07-04",
+                6857500,
+                1,
+                0
+              ],
+              [
+                872,
+                "2024-04-22",
+                12130800,
+                1,
+                0
+              ],
+              [
+                875,
+                "2025-06-04",
+                11619400,
+                1,
+                0
+              ],
+              [
+                878,
+                "2024-02-21",
+                2961900,
+                1,
+                0
+              ],
+              [
+                882,
+                "2025-10-14",
+                7599100,
+                1,
+                0
+              ],
+              [
+                891,
+                "2025-07-12",
+                6696300,
+                1,
+                0
+              ],
+              [
+                903,
+                "2024-11-06",
+                1743800,
+                1,
+                0
+              ],
+              [
+                907,
+                "2024-05-26",
+                11375900,
+                1,
+                0
+              ],
+              [
+                915,
+                "2025-03-06",
+                775400,
+                1,
+                0
+              ],
+              [
+                924,
+                "2024-01-07",
+                5311200,
+                0,
+                0
+              ],
+              [
+                933,
+                "2024-05-03",
+                338800,
+                1,
+                0
+              ],
+              [
+                941,
+                "2025-08-25",
+                10634600,
+                0,
+                0
+              ],
+              [
+                968,
+                "2025-07-01",
+                524300,
+                1,
+                0
+              ],
+              [
+                995,
+                "2024-09-27",
+                12180000,
+                0,
+                0
+              ],
+              [
+                996,
+                "2024-02-07",
+                14641100,
+                1,
+                0
+              ],
+              [
+                997,
+                "2024-03-22",
+                14505800,
+                1,
+                0
+              ],
+              [
+                1000,
+                "2024-07-07",
+                11592400,
+                1,
+                0
+              ],
+              [
+                1002,
+                "2024-12-27",
+                6202400,
+                1,
+                0
+              ],
+              [
+                1020,
+                "2025-05-21",
+                4766300,
+                1,
+                0
+              ],
+              [
+                1025,
+                "2024-12-10",
+                2875100,
+                1,
+                0
+              ],
+              [
+                1032,
+                "2024-11-26",
+                4727000,
+                1,
+                0
+              ],
+              [
+                1074,
+                "2025-11-02",
+                9921800,
+                1,
+                0
+              ],
+              [
+                1094,
+                "2024-01-11",
+                4748200,
+                1,
+                0
+              ],
+              [
+                1096,
+                "2024-12-04",
+                12336500,
+                1,
+                0
+              ],
+              [
+                1102,
+                "2025-09-11",
+                12460000,
+                1,
+                0
+              ],
+              [
+                1114,
+                "2024-12-02",
+                6702100,
+                1,
+                0
+              ],
+              [
+                1124,
+                "2024-05-31",
+                2251100,
+                1,
+                0
+              ],
+              [
+                1127,
+                "2025-08-04",
+                14892300,
+                1,
+                0
+              ],
+              [
+                1150,
+                "2024-05-24",
+                10430700,
+                1,
+                0
+              ],
+              [
+                1163,
+                "2024-06-16",
+                2840000,
+                1,
+                0
+              ],
+              [
+                1164,
+                "2025-12-03",
+                10653000,
+                1,
+                0
+              ],
+              [
+                1173,
+                "2024-09-15",
+                7813200,
+                1,
+                0
+              ],
+              [
+                1175,
+                "2024-10-31",
+                2977700,
+                1,
+                0
+              ],
+              [
+                1185,
+                "2024-10-08",
+                7307500,
+                1,
+                0
+              ],
+              [
+                1194,
+                "2024-03-21",
+                14764800,
+                1,
+                0
+              ],
+              [
+                1211,
+                "2024-07-23",
+                7730300,
+                0,
+                0
+              ],
+              [
+                1214,
+                "2024-12-05",
+                12166600,
+                1,
+                0
+              ],
+              [
+                1240,
+                "2024-06-30",
+                7016800,
+                1,
+                0
+              ],
+              [
+                1241,
+                "2024-07-13",
+                3524600,
+                1,
+                0
+              ],
+              [
+                1262,
+                "2025-11-08",
+                7777900,
+                1,
+                0
+              ],
+              [
+                1279,
+                "2024-04-25",
+                13511100,
+                1,
+                0
+              ],
+              [
+                1281,
+                "2024-10-10",
+                4039900,
+                1,
+                0
+              ],
+              [
+                1308,
+                "2025-09-04",
+                4499600,
+                1,
+                0
+              ],
+              [
+                1364,
+                "2024-08-21",
+                2705400,
+                1,
+                0
+              ],
+              [
+                1375,
+                "2024-08-09",
+                7830200,
+                1,
+                0
+              ],
+              [
+                1379,
+                "2025-01-14",
+                8442600,
+                1,
+                0
+              ],
+              [
+                1392,
+                "2024-07-18",
+                4751300,
+                1,
+                0
+              ],
+              [
+                1397,
+                "2024-12-25",
+                8955500,
+                1,
+                0
+              ],
+              [
+                1398,
+                "2024-09-20",
+                1646400,
+                1,
+                0
+              ],
+              [
+                1404,
+                "2024-06-30",
+                11718100,
+                0,
+                0
+              ],
+              [
+                1409,
+                "2024-09-02",
+                10648000,
+                0,
+                0
+              ],
+              [
+                1410,
+                "2025-05-06",
+                2639400,
+                1,
+                0
+              ],
+              [
+                1413,
+                "2024-07-21",
+                10646800,
+                1,
+                0
+              ],
+              [
+                1415,
+                "2024-11-09",
+                1494800,
+                1,
+                0
+              ],
+              [
+                1419,
+                "2024-07-01",
+                1222300,
+                1,
+                0
+              ],
+              [
+                1433,
+                "2024-02-06",
+                2916300,
+                0,
+                0
+              ],
+              [
+                1435,
+                "2025-03-24",
+                11637300,
+                1,
+                0
+              ],
+              [
+                1436,
+                "2025-05-30",
+                8384100,
+                0,
+                0
+              ],
+              [
+                1445,
+                "2025-08-03",
+                972600,
+                1,
+                0
+              ],
+              [
+                1480,
+                "2025-06-16",
+                8401000,
+                1,
+                0
+              ],
+              [
+                1482,
+                "2024-02-11",
+                2153500,
+                1,
+                0
+              ],
+              [
+                1488,
+                "2025-11-18",
+                13387600,
+                1,
+                0
+              ],
+              [
+                1489,
+                "2024-05-11",
+                2000700,
+                1,
+                0
+              ],
+              [
+                1490,
+                "2025-08-08",
+                2026800,
+                0,
+                0
+              ],
+              [
+                1492,
+                "2025-04-16",
+                2824300,
+                1,
+                0
+              ],
+              [
+                1494,
+                "2024-01-04",
+                5560700,
+                0,
+                0
+              ],
+              [
+                1502,
+                "2025-06-27",
+                7428000,
+                1,
+                0
+              ],
+              [
+                1512,
+                "2025-11-08",
+                4871000,
+                1,
+                0
+              ],
+              [
+                1525,
+                "2025-07-30",
+                8267100,
+                1,
+                0
+              ],
+              [
+                1528,
+                "2024-10-09",
+                9586300,
+                1,
+                0
+              ],
+              [
+                1531,
+                "2025-07-03",
+                3205200,
+                1,
+                0
+              ],
+              [
+                1537,
+                "2025-04-09",
+                3419400,
+                1,
+                0
+              ],
+              [
+                1546,
+                "2025-04-04",
+                6885500,
+                1,
+                0
+              ],
+              [
+                1559,
+                "2024-11-01",
+                8002600,
+                1,
+                0
+              ],
+              [
+                1560,
+                "2025-10-03",
+                6664700,
+                1,
+                0
+              ],
+              [
+                1570,
+                "2024-08-28",
+                14663000,
+                1,
+                0
+              ],
+              [
+                1593,
+                "2024-08-02",
+                5057100,
+                0,
+                0
+              ],
+              [
+                1619,
+                "2024-03-09",
+                10883200,
+                0,
+                0
+              ],
+              [
+                1635,
+                "2025-08-26",
+                3648300,
+                1,
+                0
+              ],
+              [
+                1636,
+                "2025-05-16",
+                13602700,
+                1,
+                0
+              ],
+              [
+                1663,
+                "2025-11-20",
+                13784600,
+                1,
+                0
+              ],
+              [
+                1668,
+                "2025-07-30",
+                11905300,
+                1,
+                0
+              ],
+              [
+                1676,
+                "2024-07-09",
+                8218300,
+                1,
+                0
+              ],
+              [
+                1704,
+                "2024-05-06",
+                11411500,
+                1,
+                0
+              ],
+              [
+                1715,
+                "2025-08-26",
+                6480300,
+                1,
+                0
+              ],
+              [
+                1721,
+                "2025-05-07",
+                8280100,
+                1,
+                0
+              ],
+              [
+                1722,
+                "2025-02-19",
+                10908600,
+                1,
+                0
+              ],
+              [
+                1729,
+                "2024-05-16",
+                9415100,
+                1,
+                0
+              ],
+              [
+                1748,
+                "2024-10-11",
+                11004200,
+                0,
+                0
+              ],
+              [
+                1757,
+                "2025-10-29",
+                6712100,
+                1,
+                0
+              ],
+              [
+                1758,
+                "2024-08-22",
+                11826800,
+                1,
+                0
+              ],
+              [
+                1782,
+                "2025-07-18",
+                3189200,
+                1,
+                0
+              ],
+              [
+                1788,
+                "2024-05-20",
+                2674600,
+                1,
+                0
+              ],
+              [
+                1794,
+                "2024-04-06",
+                2850400,
+                1,
+                0
+              ],
+              [
+                1798,
+                "2024-05-09",
+                6304400,
+                1,
+                0
+              ],
+              [
+                1807,
+                "2024-01-03",
+                2953800,
+                1,
+                0
+              ],
+              [
+                1812,
+                "2024-02-20",
+                11408500,
+                1,
+                0
+              ],
+              [
+                1819,
+                "2024-04-22",
+                13734600,
+                1,
+                0
+              ],
+              [
+                1826,
+                "2025-08-23",
+                14866700,
+                1,
+                0
+              ],
+              [
+                1832,
+                "2024-08-07",
+                2589000,
+                0,
+                0
+              ],
+              [
+                1834,
+                "2024-08-02",
+                6255100,
+                1,
+                0
+              ],
+              [
+                1845,
+                "2024-06-11",
+                249800,
+                1,
+                0
+              ],
+              [
+                1867,
+                "2025-05-31",
+                7708200,
+                1,
+                0
+              ],
+              [
+                1878,
+                "2024-01-18",
+                4893500,
+                1,
+                0
+              ],
+              [
+                1882,
+                "2025-06-12",
+                4970000,
+                1,
+                0
+              ],
+              [
+                1898,
+                "2024-05-05",
+                3757100,
+                1,
+                0
+              ],
+              [
+                1900,
+                "2024-05-06",
+                5256600,
+                1,
+                0
+              ],
+              [
+                1903,
+                "2025-09-18",
+                8633600,
+                1,
+                0
+              ],
+              [
+                1904,
+                "2025-05-27",
+                13798700,
+                1,
+                0
+              ],
+              [
+                1912,
+                "2024-08-24",
+                12563300,
+                1,
+                0
+              ],
+              [
+                1921,
+                "2024-03-31",
+                4086800,
+                1,
+                0
+              ],
+              [
+                1926,
+                "2024-02-11",
+                8019300,
+                1,
+                0
+              ],
+              [
+                1940,
+                "2025-03-16",
+                14726000,
+                1,
+                0
+              ],
+              [
+                1954,
+                "2024-02-11",
+                12591400,
+                1,
+                0
+              ],
+              [
+                1956,
+                "2024-02-26",
+                13259400,
+                1,
+                0
+              ],
+              [
+                1957,
+                "2024-07-16",
+                718000,
+                0,
+                0
+              ],
+              [
+                1962,
+                "2025-05-22",
+                7429300,
+                1,
+                0
+              ],
+              [
+                1969,
+                "2024-12-19",
+                12297100,
+                1,
+                0
+              ],
+              [
+                1973,
+                "2024-12-19",
+                5040800,
+                1,
+                0
+              ],
+              [
+                1974,
+                "2025-11-14",
+                8100300,
+                1,
+                0
+              ],
+              [
+                1988,
+                "2024-01-16",
+                9909600,
+                1,
+                0
+              ],
+              [
+                1995,
+                "2025-07-13",
+                3375900,
+                1,
+                0
+              ],
+              [
+                1998,
+                "2024-11-01",
+                13477100,
+                1,
+                0
+              ]
+            ],
+            "row_count": 212,
+            "truncated": false,
+            "latency_ms": 1.4784619997953996
+          },
+          "status": "completed",
+          "latency_ms": 2.903681999669061,
+          "error": null
+        },
+        {
+          "id": "fd6ff0b3-f195-422a-94b4-a0085330d1e4",
+          "step": 4,
+          "agent": "report",
+          "tool": "generate_report",
+          "arguments": {
+            "title": "Mindful Intelligence Report",
+            "content": "## Executive Summary\n\nRequest: Generate a report on expense receipt compliance.\n\n## Compliance\n\nStatus: completed\n\nAccording to the Enterprise Expense Reimbursement Policy, \"Employees must submit receipts for all expenses exceeding INR 500\" [S1]. A review of business records indicates that there are multiple expenses exceeding INR 500 (50,000 paise) that were approved without a receipt available.\n\n## Limitations\n\nFindings are based on available documents and synthetic business records.\nPotential compliance violations require human review.",
+            "citations": [
+              {
+                "source_id": "S1",
+                "chunk_id": "02e941d7-7e6a-4d9d-ab16-f49ea6106c91",
+                "document_id": "fce6eb27-2390-4ff6-8aa8-af434322ae61",
+                "filename": "expense_policy.txt",
+                "page_number": null,
+                "quote": "Employees must submit receipts for all expenses exceeding INR 500.",
+                "score": 0.03278688524590164
+              }
+            ]
+          },
+          "result": {
+            "report_id": "947b19f8-5873-4148-a7f4-090d96115fb0",
+            "title": "Mindful Intelligence Report",
+            "format": "markdown",
+            "filename": "947b19f8-5873-4148-a7f4-090d96115fb0.md",
+            "citation_count": 1,
+            "size_bytes": 610
+          },
+          "status": "completed",
+          "latency_ms": 23.57548100007989,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
