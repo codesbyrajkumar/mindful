@@ -1,0 +1,19 @@
+target-version = "py312"
+line-length = 88
+
+[lint]
+select = [
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "BLE",
+]
+
+[lint.per-file-ignores]
+"scripts/check_providers.py" = ["BLE001"]
+"scripts/verify_environment.py" = ["BLE001"]
