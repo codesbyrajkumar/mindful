@@ -1,8 +1,4 @@
 import pytest
-from backend.tools.schemas import (
-    InspectSchemaInput,
-    SearchDocumentsInput,
-)
 from pydantic import ValidationError
 
 from backend.agents.context import (
@@ -29,6 +25,10 @@ from backend.tools.registry import (
     ToolDefinition,
     ToolRegistry,
     get_tool_registry,
+)
+from backend.tools.schemas import (
+    InspectSchemaInput,
+    SearchDocumentsInput,
 )
 
 
