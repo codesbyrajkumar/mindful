@@ -56,7 +56,7 @@ app.add_middleware(
 )
 
 
-@app.get("/")
+@app.get("/api")
 def root():
     return {
         "name": "Mindful",
@@ -154,6 +154,10 @@ if static_dir.is_dir():
         StaticFiles(directory=static_dir / "assets"),
         name="assets",
     )
+
+    @app.get("/", include_in_schema=False)
+    def serve_index():
+        return FileResponse(static_dir / "index.html")
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def serve_frontend(full_path: str):

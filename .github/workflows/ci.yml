@@ -103,10 +103,13 @@ jobs:
           done
           exit 1
 
-      - name: Verify frontend
+            - name: Verify frontend
         run: |
           curl -fsS http://localhost:8000/ -o /tmp/mindful.html
+          cat /tmp/mindful.html
           grep -q 'id="root"' /tmp/mindful.html
+          curl -fsS http://localhost:8000/agents -o /tmp/mindful-agents.html
+          grep -q 'id="root"' /tmp/mindful-agents.html
 
       - name: Verify database
         run: |

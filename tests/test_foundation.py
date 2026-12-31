@@ -9,7 +9,7 @@ from scripts.seed_business import seed_business
 
 
 def test_root(client):
-    response = client.get("/")
+    response = client.get("/api")
     assert response.status_code == 200
     assert response.json()["name"] == "Mindful"
 
