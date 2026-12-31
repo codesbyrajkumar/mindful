@@ -167,6 +167,61 @@ Synthetic enterprise documents cover expense reimbursement, risk management, fin
 
 Token accounting combines estimates and provider-reported usage.
 
+## Application Preview
+
+![Mindful Dashboard](docs/screenshots/overview.png)
+
+## Application Screenshots
+
+<h3 align="center">Enterprise Intelligence Dashboard</h3>
+
+<p align="center">
+  <img src="docs/screenshots/overview.png" width="100%">
+</p>
+
+<table>
+  <tr>
+    <td align="center">
+      <b>AI Assistant</b>
+      <img src="docs/screenshots/assistant.png" width="100%">
+    </td>
+    <td align="center">
+      <b>Agent Playground</b>
+      <img src="docs/screenshots/agent.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Document Management</b>
+      <img src="docs/screenshots/documents.png" width="100%">
+    </td>
+    <td align="center">
+      <b>Hybrid Search</b>
+      <img src="docs/screenshots/search.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>SQL Intelligence</b>
+      <img src="docs/screenshots/sql.png" width="100%">
+    </td>
+    <td align="center">
+      <b>Intelligence Reports</b>
+      <img src="docs/screenshots/reports.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Analytics</b>
+      <img src="docs/screenshots/analytics.png" width="100%">
+    </td>
+    <td align="center">
+      <b>Execution History</b>
+      <img src="docs/screenshots/history.png" width="100%">
+    </td>
+  </tr>
+</table>
+
 ## Getting Started
 
 ### Option 1: Docker
